@@ -6,6 +6,7 @@ window.solefulSpanish = {
   "Thursday: 2 PM–8 PM": "Jueves: 2 p. m.–8 p. m.",
   "Sunday: 10 AM–6 PM": "Domingo: 10 a. m.–6 p. m.",
   "This day is fully booked. Choose another date.": "Este día ya está completo. Elige otra fecha.",
+  "Loading sign-in…": "Cargando acceso…",
   "Home": "Inicio",
   "About": "Acerca de",
   "Services": "Tratamientos",

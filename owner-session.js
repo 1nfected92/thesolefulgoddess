@@ -51,6 +51,10 @@
       status.textContent = 'The sign-in service could not load. Reload and try again.';
     } finally { button.disabled = false; }
   });
+  if (sb) ready.then(client => {
+    status.textContent = '';
+    form.hidden = Boolean(client);
+  });
   logout.addEventListener('click',async () => {
     const {error}=await sb.auth.signOut({scope:'local'});
     if(error) {
