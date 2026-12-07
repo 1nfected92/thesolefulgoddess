@@ -177,8 +177,8 @@ input::placeholder,textarea::placeholder { color:var(--muted); opacity:1; }
 .chat-form { display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); background:var(--paper); }
 .chat-form input { min-width:0; flex:1; min-height:38px; border:1px solid var(--line); border-radius:6px; background:var(--paper); color:var(--ink); padding:8px 10px; font-size:14px; }
 .chat-form .button { min-height:38px; padding:8px 12px; font-size:11px; }
-.lightbox { display:none; position:fixed; inset:0; z-index:50; background:rgba(3,10,20,.95); align-items:center; justify-content:center; padding:25px; }
-.lightbox.open { display:flex; }
+.lightbox { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; background:rgba(3,10,20,.95); align-items:center; justify-content:center; padding:25px; }
+.lightbox[open] { display:flex; }
 .lightbox img { max-width:90vw; max-height:86vh; max-height:86dvh; object-fit:contain; border-radius:8px; }
 .lightbox-close { position:absolute; right:18px; top:12px; background:none; border:0; color:#fff; font-size:38px; width:48px; height:48px; }
 /* Reveal remains readable with missing or delayed JavaScript. */
@@ -376,6 +376,7 @@ body.dark::before,body.dark::after { mix-blend-mode:screen; opacity:.42; }
 
 /* Interactive motion layer: hover lift, button shine, click ripples, and richer ambient motion. */
 button,.button,.nav-links a { position:relative; overflow:hidden; }
+.lightbox .lightbox-close { position:absolute; }
 .button::after {
   content:'';
   position:absolute;
@@ -437,3 +438,28 @@ button,.button,.nav-links a { position:relative; overflow:hidden; }
 .owner-nav{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid var(--gold2);border-radius:9px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)!important;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap;box-shadow:0 3px 10px rgba(216,182,106,.25);transition:transform .25s ease,box-shadow .25s ease}
 .owner-nav:hover{transform:translateY(-2px);background:linear-gradient(135deg,#fff0bd,var(--gold2));border-color:#fff0bd;box-shadow:0 5px 14px rgba(216,182,106,.35)}
 @media(max-width:520px){.owner-nav{font-size:10px;padding-inline:8px}.nav-actions{gap:4px}}
+
+.skip-link { position:fixed; top:12px; left:12px; z-index:100; padding:10px 14px; background:#fff; color:#0b1d36; border:2px solid currentColor; }
+.skip-link:not(:focus) { transform:translateY(calc(-100% - 12px)); }
+
+.mobile-booking { display:none; }
+@media (max-width:850px) {
+  .mobile-booking { display:flex; align-items:center; justify-content:center; min-height:44px; background:var(--gold2); color:var(--navy); font-size:13px; font-weight:700; }
+  .mobile-booking + .nav-links { max-height:calc(100dvh - 120px); }
+  html:has(.mobile-booking) { scroll-padding-top:138px; }
+}
+
+#serviceStatus { margin:0; }
+#serviceStatus:empty { display:none; }
+
+.language-toggle { min-width:38px; min-height:38px; padding:0 6px; border:1px solid var(--gold); border-radius:8px; background:transparent; color:var(--gold2); font-size:12px; font-weight:700; }
+.location-section { border-top:1px solid var(--line); }
+.location-link { margin-block:20px 36px; }
+@media (max-width:850px) {
+  .nav:has(.language-toggle) { grid-template-columns:64px minmax(0,1fr) 126px; }
+  .nav:has(.language-toggle) .brand-logo { width:64px; }
+}
+@media (max-width:420px) {
+  .nav:has(.language-toggle) { grid-template-columns:48px minmax(0,1fr) 122px; }
+  .nav:has(.language-toggle) .brand-logo { width:48px; }
+}
