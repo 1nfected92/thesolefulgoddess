@@ -1,4 +1,5 @@
 window.solefulSpanish = {
+  "This photo could not be loaded.": "No se pudo cargar esta foto.",
   "Home": "Inicio",
   "About": "Acerca de",
   "Services": "Tratamientos",

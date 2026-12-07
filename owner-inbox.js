@@ -9,6 +9,7 @@
   const email = 'mcastro@thesolefulgoddess.com';
   let clientPromise;
   let loadNumber = 0;
+  let finishLoading = () => {};
 
   function client() {
     clientPromise ??= new Promise((resolve, reject) => {
@@ -37,6 +38,7 @@
 
   function lock() {
     loadNumber++;
+    finishLoading();
     messages.replaceChildren();
     status.textContent = '';
     signIn.hidden = false;
@@ -46,6 +48,9 @@
 
   async function readInbox() {
     const attempt = ++loadNumber;
+    finishLoading();
+    const finish = window.solefulMotion.loading(messages, 'messages');
+    finishLoading = finish;
     try {
       const sb = await client();
       const {data: {session}} = await sb.auth.getSession();
@@ -82,11 +87,14 @@
       status.textContent = data.length ? 'Showing up to 50 recent messages.' : 'No contact messages yet.';
     } catch {
       if (attempt === loadNumber) status.textContent = 'The inbox is unavailable. Please try again.';
+    } finally {
+      if (attempt === loadNumber) finish();
     }
   }
 
   signIn.addEventListener('click', async () => {
     signIn.disabled = true;
+    signIn.setAttribute('aria-busy', 'true');
     try {
       const sb = await client();
       const redirect = new URL('dashboard.html?inbox=1', location.href);
@@ -98,6 +106,7 @@
       status.textContent = 'The access link could not be sent. Please try again.';
     } finally {
       signIn.disabled = false;
+      signIn.removeAttribute('aria-busy');
     }
   });
   refresh.addEventListener('click', readInbox);

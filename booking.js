@@ -16,8 +16,8 @@
   const today = () => { const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()); const v={}; parts.forEach(p=>{if(p.type!=='literal')v[p.type]=p.value}); return `${v.year}-${v.month}-${v.day}`; };
   const labelDate = d => new Date(`${d}T12:00:00Z`).toLocaleDateString(locale,{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'});
   const labelTime = t => { const [h,m] = t.slice(0,5).split(':'); return `${(+h%12)||12}:${m} ${+h>=12?'PM':'AM'}`; };
-  const get = async path => { const r=await fetch(`${cfg.url}${path}`,{headers}); if(!r.ok) throw Error(await r.text()); return r.json(); };
-  const post = async (path,body) => { const r=await fetch(`${cfg.url}${path}`,{method:'POST',headers,body:JSON.stringify(body)}); if(!r.ok) throw Error(await r.text()); return r.json(); };
+  const get = async path => { const r=await fetch(`${cfg.url}${path}`,{headers,signal:AbortSignal.timeout(12000)}); if(!r.ok) throw Error(await r.text()); return r.json(); };
+  const post = async (path,body) => { const r=await fetch(`${cfg.url}${path}`,{method:'POST',headers,body:JSON.stringify(body),...(path.endsWith('available_slots')?{signal:AbortSignal.timeout(12000)}:{})}); if(!r.ok) throw Error(await r.text()); return r.json(); };
   const node = (tag,text,cls) => { const n=document.createElement(tag); if(text)n.textContent=text; if(cls)n.className=cls; return n; };
   function fillServices() {
     const select = $('service');
@@ -57,6 +57,7 @@
     const service=services.find(s=>s.id===$('service').value), duration=$('duration')?.value||'60', price=duration==='60'?'$100':duration==='90'?'$150':'$200', durationLabel=duration==='120'?(spanish?'2 horas':'2 hours'):`${duration} ${spanish?'minutos':'minutes'}`;$('bookingSummary').textContent=service&&selected&&time?`${service.name} · ${durationLabel} · ${price} · ${labelDate(selected)} · ${labelTime(time)} ${spanish?'hora de Dallas':'Dallas time'}`:'Choose a treatment, date, and open time to continue.';$('reserveButton').disabled=submitting||!(service&&selected&&time);
   }
   function loadMonth(){ draw(); }
+  const finishLoading = window.solefulMotion.loading($('calendarGrid'), 'calendar');
   try {
     try { services=await get('/rest/v1/services?active=eq.true&select=id,name,description,price_cents,duration_minutes,bookable,active&order=name'); } catch { services=fallbackServices; }
     if(!Array.isArray(services))services=fallbackServices;
@@ -92,7 +93,9 @@
       };
 
       submitting = true;
+      $('reserveButton').setAttribute('aria-busy', 'true');
       fields.forEach(field => { field.disabled = true; });
+      status.dataset.feedback = 'pending';
       status.textContent = 'Sending your appointment request…';
       try {
         const result = await post('/rest/v1/rpc/create_appointment', {
@@ -105,6 +108,7 @@
           p_notes: `Session length: ${durationLabel} · Price: ${price}${notes ? ' · ' + notes : ''}`
         });
         const confirmationId = result?.id || result?.[0]?.id;
+        status.dataset.feedback = 'success';
         status.textContent = spanish
           ? `Solicitud recibida.${confirmationId ? ' Código: ' + confirmationId + '.' : ''} El spa se pondrá en contacto contigo para confirmar.`
           : `Request received.${confirmationId ? ' Confirmation ID: ' + confirmationId + '.' : ''} The spa will contact you to confirm.`;
@@ -113,16 +117,19 @@
       } catch (error) {
         if (error.message.includes('taken')) {
           removeRequestedSlot();
+          status.dataset.feedback = 'error';
           status.textContent = 'That slot was just taken. Choose another time.';
         } else {
+          status.dataset.feedback = 'error';
           status.textContent = 'The request could not be saved. Please call (214) 277-4853.';
         }
       } finally {
         submitting = false;
+        $('reserveButton').removeAttribute('aria-busy');
         fields.forEach(field => { field.disabled = false; });
         draw();
         drawSlots();
       }
     };
-  } catch(err) { $('calendarError').textContent='The live booking calendar could not connect. Please call (214) 277-4853.'; $('calendarMonth').textContent='Calendar unavailable'; }
+  } catch(err) { $('calendarError').textContent='The live booking calendar could not connect. Please call (214) 277-4853.'; $('calendarMonth').textContent='Calendar unavailable'; } finally { finishLoading(); }
 })();

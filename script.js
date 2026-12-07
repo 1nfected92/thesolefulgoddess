@@ -32,31 +32,90 @@ function spaFallback(text){
  if(q.includes('book')||q.includes('appoint')||q.includes('reserve')||q.includes('slot'))return 'You can choose a treatment and an open time on the live Booking page: https://1nfected92.github.io/thesolefulgoddess/booking.html';
  return 'I can help with The Soleful Goddess services, prices, hours, location, availability, and appointments. What would you like to know?';
 }
+// Show placeholders only for requests long enough to produce a visible wait.
+window.solefulMotion = {
+  loading(region, shape) {
+    if (!region) return () => {};
+    region.setAttribute('aria-busy', 'true');
+    const placeholder = document.createElement('div');
+    placeholder.className = 'skeleton skeleton-' + shape;
+    placeholder.setAttribute('aria-hidden', 'true');
+    const count = { cards: 4, calendar: 35, messages: 3, photo: 1 }[shape];
+    for (let i = 0; i < count; i++) placeholder.append(document.createElement('span'));
+    const timer = setTimeout(() => {
+      region.classList.add('skeleton-active');
+      region.inert = true;
+      region.append(placeholder);
+    }, 150);
+    return () => {
+      clearTimeout(timer);
+      placeholder.remove();
+      region.classList.remove('skeleton-active');
+      region.inert = false;
+      region.removeAttribute('aria-busy');
+    };
+  }
+};
+
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const lightbox = $('.lightbox');
 if (lightbox) {
-  let galleryTrigger;
+  let galleryTrigger, photoRequest;
   const photo = lightbox.querySelector('img');
+  const preview = $('.gallery-preview');
+  const photoStatus = $('.gallery-photo-status');
   $$('.gallery button').forEach(button => button.addEventListener('click', () => {
     galleryTrigger = button;
-    photo.src = button.dataset.image;
+    photoRequest?.abort();
+    photoRequest = new AbortController();
+    const {signal} = photoRequest;
+    const finishLoading = window.solefulMotion.loading(preview, 'photo');
+    photoStatus.textContent = '';
     photo.alt = button.querySelector('img').alt;
+    photo.hidden = false;
+    signal.addEventListener('abort', finishLoading, {once:true});
+    photo.addEventListener('load', finishLoading, {once:true,signal});
+    photo.addEventListener('error', () => {
+      finishLoading();
+      photo.hidden = true;
+      photoStatus.textContent = 'This photo could not be loaded.';
+    }, {once:true,signal});
+    photo.src = button.dataset.image;
     lightbox.showModal();
   }));
   lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) lightbox.close();
   });
-  lightbox.addEventListener('close', () => galleryTrigger?.focus());
+  lightbox.addEventListener('close', () => {
+    photoRequest?.abort();
+    galleryTrigger?.focus();
+  });
 }
-if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.08});$$('.card,.split,.review-card,.band-grid,.contact-grid').forEach(e=>{e.classList.add('reveal');o.observe(e)})}
 
-document.addEventListener('click',e=>{
-  const target=e.target.closest('button,.button,.nav-links a,.slot,.calendar-day');
-  if(!target||target.disabled||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const rect=target.getBoundingClientRect(),r=document.createElement('span');
-  r.className='ripple';
-  r.style.left=(e.clientX-rect.left)+'px';
-  r.style.top=(e.clientY-rect.top)+'px';
-  target.append(r);
-  setTimeout(()=>r.remove(),650);
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  }, {threshold:.08});
+  $$('.split,.band-grid,.contact-grid,.location-section,.empty-reviews').forEach(section => {
+    section.classList.add('reveal');
+    observer.observe(section);
+  });
+}
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('button,.button,.nav-links a,.mobile-booking');
+  if (!target || target.disabled || reduceMotion.matches || target.closest('.gallery')) return;
+  const rect = target.getBoundingClientRect();
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.setAttribute('aria-hidden', 'true');
+  ripple.style.left = (event.detail ? event.clientX - rect.left : rect.width / 2) + 'px';
+  ripple.style.top = (event.detail ? event.clientY - rect.top : rect.height / 2) + 'px';
+  target.append(ripple);
+  setTimeout(() => ripple.remove(), 620);
 });
