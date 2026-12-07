@@ -64,7 +64,9 @@ if (lightbox) {
   const photo = lightbox.querySelector('img');
   const preview = $('.gallery-preview');
   const photoStatus = $('.gallery-photo-status');
-  $$('.gallery button').forEach(button => button.addEventListener('click', () => {
+  $('.gallery').addEventListener('click', event => {
+    const button = event.target.closest('button[data-image]');
+    if (!button) return;
     galleryTrigger = button;
     photoRequest?.abort();
     photoRequest = new AbortController();
@@ -82,7 +84,7 @@ if (lightbox) {
     }, {once:true,signal});
     photo.src = button.dataset.image;
     lightbox.showModal();
-  }));
+  });
   lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
   lightbox.addEventListener('click', event => {
     if (event.target === lightbox) lightbox.close();

@@ -4,7 +4,6 @@
   const tab = document.querySelector('[data-tab="availability"]');
   const status = byId('availabilityStatus');
   const tools = byId('availabilityTools');
-  const signIn = byId('availabilitySignIn');
   const location = byId('availabilityLocation');
   const state = byId('availabilityState');
   const minutes = byId('availabilityMinutes');
@@ -43,7 +42,6 @@
     const {data:{session}} = await sb.auth.getSession();
     authorized = session?.user.email?.toLowerCase() === email;
     tools.hidden = !authorized;
-    signIn.hidden = authorized;
     if (!authorized) return;
     const rows = await call('owner_veronica_blocks');
     if (!authorized) return;
@@ -101,25 +99,11 @@
     p_location:'preston_forest',p_day:byId('futureDate').value,p_time:byId('futureTime').value,
     p_minutes:Number(byId('futureMinutes').value),p_state:byId('futureState').value
   }));
-  signIn.addEventListener('click',async () => {
-    signIn.disabled = true;
-    signIn.setAttribute('aria-busy','true');
-    try {
-      await window.solefulOwnerAuth.sendLink('availability');
-      show('Check the owner email for the access link.');
-    } catch { show('The access link could not be sent. Please try again.'); }
-    finally { signIn.disabled=false; signIn.removeAttribute('aria-busy'); }
-  });
   const reload = () => load().catch(error => show(error.message));
   tab.addEventListener('click',reload);
   location.addEventListener('change',reload);
-  document.addEventListener('soleful-owner-signed-out',() => {
-    authorized=false;
-    tools.hidden=true;
-    signIn.hidden=false;
-    byId('availabilityBlocks').replaceChildren();
-    show('');
-  });
   preview();
-  if (new URLSearchParams(window.location.search).has('availability')) tab.click();
+  window.solefulOwnerAuth.ready.then(sb => {
+    if (sb && new URLSearchParams(window.location.search).has('availability')) tab.click();
+  });
 })();
