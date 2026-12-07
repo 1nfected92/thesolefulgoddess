@@ -291,12 +291,12 @@ window.solefulSpanish = {
   "Check the owner email for the access link.": "Busca el enlace de acceso en el correo de la dueña.",
   "The access link could not be sent. Please try again.": "No se pudo enviar el enlace de acceso. Intenta de nuevo.",
   "The session could not be closed. Please try again.": "No se pudo cerrar la sesión. Intenta de nuevo.",
-  "Friday: 10 AM–9 PM. Contact us to confirm Monday and Saturday hours. All times are Central.": "Viernes: 10 a. m.–9 p. m. Contáctanos para confirmar el horario de lunes y sábado. Todos los horarios corresponden a la hora Central.",
   "Select a date to see its open times. Carrollton accepts up to six appointments per day. All appointments use Dallas time (America/Chicago).": "Selecciona una fecha para ver los horarios disponibles. Carrollton acepta hasta seis citas al día. Todas las citas se muestran en horario de Dallas.",
   "Hot stones, hot towels, and aromatherapy are included at no extra charge.": "Las piedras calientes, las toallas calientes y la aromaterapia están incluidas sin costo adicional.",
   "A customized full-body experience weaving Swedish, deep tissue, licensed barefoot massage therapy, shiatsu-based techniques, reflexology, and assisted stretching into one seamless session. Hot stones, hot towels, and aromatherapy are included at no extra charge.": "Sesión personalizada de cuerpo completo que combina masaje sueco, masaje de tejido profundo, masaje profesional con los pies, técnicas de shiatsu, reflexología y estiramientos asistidos. Las piedras calientes, las toallas calientes y la aromaterapia están incluidas sin costo adicional.",
   "Hot stones, hot towels, and aromatherapy are included at no extra charge. All services are provided within the scope of licensed massage therapy and tailored to individual comfort, mobility, and pressure preferences.": "Las piedras calientes, las toallas calientes y la aromaterapia están incluidas sin costo adicional. Los servicios se prestan dentro del ámbito del masaje terapéutico profesional y se adaptan a tu comodidad, movilidad y preferencias de presión.",
-  "Friday: 10 AM–9 PM": "Viernes: 10 a. m.–9 p. m.",
-  "Call to confirm Monday and Saturday hours.": "Llama para confirmar el horario de lunes y sábado.",
-  "Up to six appointments per day in Carrollton.": "Hasta seis citas al día en Carrollton."
+  "Up to six appointments per day in Carrollton.": "Hasta seis citas al día en Carrollton.",
+  "Monday, Friday, and Saturday: 10 AM–9 PM": "Lunes, viernes y sábado: 10 a. m.–9 p. m.",
+  "Monday, Friday, and Saturday: 10 AM–9 PM. All times are Central.": "Lunes, viernes y sábado: 10 a. m.–9 p. m. Todos los horarios corresponden a la hora Central.",
+  "Select a date to see its open times. Carrollton accepts up to six appointments per day. Monday, Friday, and Saturday: 10 AM–9 PM. All times are Central.": "Selecciona una fecha para ver los horarios disponibles. Carrollton acepta hasta seis citas al día. Lunes, viernes y sábado: 10 a. m.–9 p. m. Todos los horarios corresponden a la hora Central."
 };

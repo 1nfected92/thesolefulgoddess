@@ -23,7 +23,7 @@ document.addEventListener('click', event => {
 $$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');$$('.card').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)}));
 function spaFallback(text){
  const q=text.toLowerCase();
- if(q.includes('hour')||q.includes('open')||q.includes('when'))return 'Friday: 10 AM–9 PM. Contact us to confirm Monday and Saturday hours. All times are Central.';
+ if(q.includes('hour')||q.includes('open')||q.includes('when'))return 'Monday, Friday, and Saturday: 10 AM–9 PM. All times are Central.';
  if(q.includes('where')||q.includes('address')||q.includes('location'))return 'The Soleful Goddess is at 4425 Plano Pkwy, Suite 803, Carrollton, TX 75010.';
  if(q.includes('reflex'))return 'Reflexology is $100 for 60 minutes and focuses on pressure-point work for relaxation and whole-body balance.';
  if(q.includes('thai'))return 'Thai Massage is $100 for 60 minutes and combines assisted stretching, rhythmic compression, and mindful movement.';

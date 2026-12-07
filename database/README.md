@@ -4,7 +4,7 @@ Supabase project: `the-soleful-goddess`.
 
 The public site reads active services and open appointment slots from Supabase. The `appointments` table is protected by Row Level Security: visitors cannot list or directly insert appointment records. Public requests go through the validated `create_appointment` database function, which uses a unique partial index to prevent two requests from taking the same slot.
 
-The `available_slots` function uses business hours in Central time. Friday hours are 10 AM–9 PM. It omits occupied times and dates with six active requests or confirmed appointments. A database trigger enforces the same daily limit when a reservation is submitted.
+The `available_slots` function uses business hours in Central time. Carrollton is open Monday, Friday, and Saturday from 10 AM to 9 PM. It omits occupied times and dates with six active requests or confirmed appointments. A database trigger enforces the same daily limit when a reservation is submitted.
 
 The `soleful-assistant` Supabase Edge Function is a deterministic, spa-only assistant. It answers predefined questions about services, prices, hours, location, preparation, and policies; reads live availability from Supabase; and submits appointment requests through the validated database function. It has no OpenAI API dependency, no AI secret, and no external provider dependency.
 
