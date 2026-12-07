@@ -35,7 +35,7 @@
         if (option?.matches('option:not([value])')) option.value = option.value;
         node.data = node.data.replace(original, translated);
       }
-    } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches('script, style, [lang="en"]')) {
+    } else if (node.nodeType === Node.ELEMENT_NODE && !node.matches('script, style, [lang="en"], [data-no-translate]')) {
       for (const attribute of attributes) {
         const original = node.getAttribute(attribute);
         const translated = translate(original);
@@ -50,7 +50,8 @@
   localize(document.body);
   const observer = new MutationObserver(records => {
     for (const record of records) {
-      if ((record.target.parentElement || record.target).closest('[lang="en"], script, style')) continue;
+      const element = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
+      if (element?.closest('[lang="en"], [data-no-translate], script, style')) continue;
       if (record.type === 'childList') record.addedNodes.forEach(localize);
       else localize(record.target);
     }

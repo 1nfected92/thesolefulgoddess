@@ -3,12 +3,12 @@
   --accent:#806019; --ink:#17263a; --paper:#fcfaf6; --soft:#f2eee5;
   --muted:#596473; --line:rgba(11,29,54,.15); --surface:#fffdf9;
   --shadow:0 14px 36px rgba(11,29,54,.09); --radius:16px;
-  --serif:'Cormorant Garamond',Georgia,serif;
+  --serif:'Fraunces',Georgia,serif;
 }
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
 html { scroll-behavior:smooth; scroll-padding-top:130px; }
-body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.65 'DM Sans',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.65 'Instrument Sans',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
 body.dark { color-scheme:dark; --paper:#0d192b; --soft:#14263d; --surface:#172c45; --ink:#faf6ec; --muted:#becbd9; --accent:#e4c783; --line:rgba(240,220,166,.22); --shadow:0 14px 36px rgba(0,0,0,.22); }
 a { color:inherit; text-decoration:none; }
 button,input,select,textarea { font:inherit; }
@@ -29,7 +29,7 @@ p:last-child { margin-bottom:0; }
 .nav { display:grid; grid-template-columns:minmax(100px,1fr) minmax(0,3fr) minmax(100px,1fr); align-items:center; gap:16px; min-height:82px; padding-block:8px; }
 .nav > a:first-child { justify-self:start; min-width:0; }
 .brand-logo { width:126px; height:62px; object-fit:contain; object-position:left center; }
-.brand-title { display:block; min-width:0; text-align:center; font:700 clamp(18px,2.6vw,32px)/1.22 'Cinzel',Georgia,serif; letter-spacing:.065em; color:#f5dfaa; text-shadow:0 2px 12px rgba(216,182,106,.12); }
+.brand-title { display:block; min-width:0; text-align:center; font:700 clamp(18px,2.6vw,32px)/1.22 var(--serif); letter-spacing:.025em; color:#f5dfaa; text-shadow:0 2px 12px rgba(216,182,106,.12); }
 .nav-actions { display:flex; justify-content:flex-end; align-items:center; gap:6px; justify-self:end; }
 .theme,.menu { display:grid; place-items:center; width:42px; height:42px; padding:0; border:1px solid rgba(216,182,106,.26); border-radius:50%; background:rgba(255,255,255,.04); color:var(--gold2); font-size:22px; }
 .menu { display:none; }
@@ -463,3 +463,6 @@ button,.button,.nav-links a { position:relative; overflow:hidden; }
   .nav:has(.language-toggle) { grid-template-columns:48px minmax(0,1fr) 122px; }
   .nav:has(.language-toggle) .brand-logo { width:48px; }
 }
+
+#inboxMessages { display:grid; gap:12px; }
+#inboxMessages article p { white-space:pre-wrap; overflow-wrap:anywhere; }
