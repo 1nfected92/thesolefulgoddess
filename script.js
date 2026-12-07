@@ -23,12 +23,12 @@ document.addEventListener('click', event => {
 $$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');$$('.card').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter)}));
 function spaFallback(text){
  const q=text.toLowerCase();
- if(q.includes('hour')||q.includes('open')||q.includes('when'))return 'We are open every day from 12 PM to 9 PM.';
+ if(q.includes('hour')||q.includes('open')||q.includes('when'))return 'Friday: 10 AM–9 PM. Contact us to confirm Monday and Saturday hours. All times are Central.';
  if(q.includes('where')||q.includes('address')||q.includes('location'))return 'The Soleful Goddess is at 4425 Plano Pkwy, Suite 803, Carrollton, TX 75010.';
- if(q.includes('reflex'))return 'Reflexology is $80 for 60 minutes and focuses on pressure-point work for relaxation and whole-body balance.';
+ if(q.includes('reflex'))return 'Reflexology is $100 for 60 minutes and focuses on pressure-point work for relaxation and whole-body balance.';
  if(q.includes('thai'))return 'Thai Massage is $100 for 60 minutes and combines assisted stretching, rhythmic compression, and mindful movement.';
- if(q.includes('sport'))return 'Sports Massage is available for active bodies. Please call (214) 277-4853 for current pricing and duration.';
- if(q.includes('full body'))return 'Full Body Massage is available for broad relaxation. Please call (214) 277-4853 for current pricing and duration.';
+ if(q.includes('sport'))return 'Sports Massage is available for active bodies. Please call (214) 307-4569 for current pricing and duration.';
+ if(q.includes('full body'))return 'Full Body Massage is available for broad relaxation. Please call (214) 307-4569 for current pricing and duration.';
  if(q.includes('book')||q.includes('appoint')||q.includes('reserve')||q.includes('slot'))return 'You can choose a treatment and an open time on the live Booking page: https://1nfected92.github.io/thesolefulgoddess/booking.html';
  return 'I can help with The Soleful Goddess services, prices, hours, location, availability, and appointments. What would you like to know?';
 }

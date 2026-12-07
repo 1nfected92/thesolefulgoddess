@@ -8,7 +8,7 @@
   const headers = { apikey: cfg.publishableKey, Authorization: `Bearer ${cfg.publishableKey}`, 'Content-Type': 'application/json' };
   let services = [], slots = [], month, selected = '', time = '', submitting = false;
   const fallbackServices = [
-    {id:'702525d0-bc94-4dfe-9a01-5eb91d2683dd',name:'The Soleful Signature',description:'Customized full-body blend with complimentary hot towels and optional enhancements.',price_cents:10000,duration_minutes:60,bookable:true,active:true},
+    {id:'702525d0-bc94-4dfe-9a01-5eb91d2683dd',name:'The Soleful Signature',description:'Customized full-body blend with complimentary hot stones, hot towels, and aromatherapy.',price_cents:10000,duration_minutes:60,bookable:true,active:true},
     {id:'3fb48b73-7a23-4614-931a-53a2714e62b4',name:'The Soleful Focus',description:'Grounding reflexology centered on the feet.',price_cents:10000,duration_minutes:60,bookable:true,active:true},
     {id:'8d742eee-2027-4416-a668-1087c0f244f9',name:'The Soleful Restore',description:'Focused deep tissue work for chronic tension and restriction.',price_cents:10000,duration_minutes:60,bookable:true,active:true},
     {id:'4c3d3977-a8a8-4cb4-9b27-f4aace30582c',name:'The Soulful Flow',description:'Licensed barefoot massage therapy with shiatsu-based bodywork and assisted stretching.',price_cents:10000,duration_minutes:60,bookable:true,active:true}
@@ -64,7 +64,7 @@
     services = services.filter(service => service.active !== false && service.bookable === true);
     fillServices();
     if (!services.length) {
-      $('serviceStatus').textContent = 'No treatments are available for online booking. Please call (214) 277-4853.';
+      $('serviceStatus').textContent = 'No treatments are available for online booking. Please call (214) 307-4569.';
       $('calendarMonth').textContent = 'Online booking unavailable';
       return;
     }
@@ -119,9 +119,14 @@
           removeRequestedSlot();
           status.dataset.feedback = 'error';
           status.textContent = 'That slot was just taken. Choose another time.';
+        } else if (error.message.includes('daily booking limit')) {
+          slots = slots.filter(slot => slot.appointment_date !== date);
+          if (selected === date) time = '';
+          status.dataset.feedback = 'error';
+          status.textContent = 'This day is fully booked. Choose another date.';
         } else {
           status.dataset.feedback = 'error';
-          status.textContent = 'The request could not be saved. Please call (214) 277-4853.';
+          status.textContent = 'The request could not be saved. Please call (214) 307-4569.';
         }
       } finally {
         submitting = false;
@@ -131,5 +136,5 @@
         drawSlots();
       }
     };
-  } catch(err) { $('calendarError').textContent='The live booking calendar could not connect. Please call (214) 277-4853.'; $('calendarMonth').textContent='Calendar unavailable'; } finally { finishLoading(); }
+  } catch(err) { $('calendarError').textContent='The live booking calendar could not connect. Please call (214) 307-4569.'; $('calendarMonth').textContent='Calendar unavailable'; } finally { finishLoading(); }
 })();
