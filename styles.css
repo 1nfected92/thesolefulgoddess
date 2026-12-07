@@ -506,3 +506,12 @@ button[aria-busy="true"]::before {
 @keyframes spa-overlay { from { opacity:0; } to { opacity:1; } }
 @keyframes spa-spin { to { transform:rotate(1turn); } }
 @keyframes spa-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
+
+#boutiqueCalendar { margin-top:24px; padding-top:24px; }
+#boutiqueBlocks { display:flex; flex-wrap:wrap; gap:10px; margin-block:12px; }
+#availabilityTools form { border-block-start:1px solid var(--line); padding-block:18px; }
+#availabilityBlocks { display:grid; gap:12px; }
+.schedule-dialog { width:min(460px,calc(100% - 32px)); padding:24px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); color:var(--ink); }
+.schedule-dialog::backdrop { background:#071427b8; }
+.schedule-dialog form { margin-top:12px; }
+@media(prefers-reduced-motion:no-preference){.schedule-dialog[open]{animation:spa-reveal .22s ease-out both}}

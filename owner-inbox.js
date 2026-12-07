@@ -22,7 +22,7 @@
             auth: { storageKey: 'soleful-private-inbox' }
           });
           instance.auth.onAuthStateChange(event => {
-            if (event === 'SIGNED_OUT') lock();
+            if (event === 'SIGNED_OUT') { lock(); document.dispatchEvent(new Event('soleful-owner-signed-out')); }
           });
           resolve(instance);
         } catch (error) { reject(error); }
@@ -92,15 +92,21 @@
     }
   }
 
+  async function sendLink(destination) {
+    const sb = await client();
+    const redirect = new URL('dashboard.html', location.href);
+    redirect.searchParams.set(destination, '1');
+    redirect.searchParams.set('lang', document.documentElement.lang);
+    const {error} = await sb.auth.signInWithOtp({email, options:{shouldCreateUser:false,emailRedirectTo:redirect.href}});
+    if (error) throw error;
+  }
+
+  window.solefulOwnerAuth = { client, email, sendLink };
   signIn.addEventListener('click', async () => {
     signIn.disabled = true;
     signIn.setAttribute('aria-busy', 'true');
     try {
-      const sb = await client();
-      const redirect = new URL('dashboard.html?inbox=1', location.href);
-      redirect.searchParams.set('lang', document.documentElement.lang);
-      const {error} = await sb.auth.signInWithOtp({email, options:{shouldCreateUser:false,emailRedirectTo:redirect.href}});
-      if (error) throw error;
+      await sendLink('inbox');
       status.textContent = 'Check the owner email for the access link.';
     } catch {
       status.textContent = 'The access link could not be sent. Please try again.';
@@ -123,5 +129,6 @@
 
   const tab = document.querySelector('[data-tab="inbox"]');
   tab.addEventListener('click', readInbox);
-  if (new URLSearchParams(location.search).has('inbox') || /(?:access_token|error_description)=/.test(location.hash)) tab.click();
+  const query = new URLSearchParams(location.search);
+  if (!query.has('availability') && (query.has('inbox') || /(?:access_token|error_description)=/.test(location.hash))) tab.click();
 })();
